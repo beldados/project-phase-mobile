@@ -115,11 +115,25 @@ void main() {
     String? choice = stdin.readLineSync();
 
     switch (choice) {
+      // bin/product_2.dart
+
+      // ... inside the main function's switch statement ...
+
       case '1':
         stdout.write("Enter product name: ");
         String name = stdin.readLineSync()!;
+        if (name.isEmpty) {
+          print("\n❌ Error: Product name cannot be empty.");
+          continue; // Skips the rest and restarts the loop
+        }
+
         stdout.write("Enter product description: ");
         String description = stdin.readLineSync()!;
+        if (description.isEmpty) {
+          print("\n❌ Error: Product description cannot be empty.");
+          continue; // Skips the rest and restarts the loop
+        }
+
         stdout.write("Enter product price: ");
         double? price = double.tryParse(stdin.readLineSync()!);
 
